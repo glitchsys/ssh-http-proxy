@@ -1,0 +1,52 @@
+# SSH daemon configuration for ssh-http-proxy
+Port 9022
+Protocol 2
+
+# Host keys
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Authentication
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+UsePAM yes
+
+# Allow tunneling and forwarding
+AllowTcpForwarding yes
+GatewayPorts no
+X11Forwarding no
+
+# Security settings
+PermitRootLogin no
+AllowUsers sshproxy
+MaxAuthTries 3
+MaxSessions 10
+
+# Logging
+SyslogFacility AUTH
+LogLevel INFO
+
+# Connection settings - optimized for containerized deployment
+ClientAliveInterval 30
+ClientAliveCountMax 3
+TCPKeepAlive yes
+Compression yes
+
+# Performance optimizations for low memory
+MaxStartups 5:30:10
+LoginGraceTime 30
+
+# Disable unused features for memory savings
+AllowAgentForwarding no
+PermitTunnel yes
+X11UseLocalhost no
+PrintMotd no
+PrintLastLog no
+UseDNS no
+
+# Completely suppress login messages
+Banner none
+DebianBanner no

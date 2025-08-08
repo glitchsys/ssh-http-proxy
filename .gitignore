@@ -1,0 +1,19 @@
+# Generated certificates and keys (regenerate with ./generate-certs.sh)
+certs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Docker
+.dockerignore
+
+# Logs
+*.log
